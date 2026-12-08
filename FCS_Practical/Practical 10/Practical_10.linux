@@ -1,0 +1,25 @@
+#!/bin/bash
+# Practical 10 : Cloud computing service models - IaaS, PaaS, SaaS
+# Part A (IaaS) - run these commands inside the Google Compute Engine Ubuntu VM (SSH button).
+# VM creation (Console: Compute Engine -> VM instances -> Create instance, name: cloud-lab), or with the CLI:
+#   gcloud compute instances create cloud-lab --zone=us-central1-a \
+#          --machine-type=e2-micro --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud
+
+echo "### Part A : IaaS - commands on the cloud VM"
+pwd
+ls
+mkdir -p cloudlab
+cd cloudlab
+echo "Hello Cloud" > test.txt
+cat test.txt
+
+echo
+echo "### Part B : PaaS  - Google App Engine / Azure App Service (deploy app, provider manages servers & OS)"
+echo "    e.g.  gcloud app deploy      (needs app.yaml and a project)"
+echo "### Part C : SaaS  - Google Docs / Gmail / Microsoft 365 (use software online, nothing to manage)"
+
+echo
+printf '%-6s %-38s %s\n' Model Meaning Example
+printf '%-6s %-38s %s\n' IaaS "Infrastructure (rent a server)"  "Google Compute Engine, Amazon EC2"
+printf '%-6s %-38s %s\n' PaaS "Platform (build & run apps)"     "Google App Engine, Azure App Service"
+printf '%-6s %-38s %s\n' SaaS "Software (ready-to-use online)"   "Gmail, Google Docs, Microsoft 365"

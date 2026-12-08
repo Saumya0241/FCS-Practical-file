@@ -1,0 +1,41 @@
+#!/bin/bash
+# Practical 4 : Basic and user status commands
+# su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear
+# NOTE: reboot / su need privileges or interaction, so they are shown as commented lines.
+
+echo "### User identity & session"
+whoami
+id; id -u; id -g; id -G; id -un
+who; who -H; who -b
+tty; tty -s; echo "tty -s exit status: $?"
+
+echo; echo "### Privilege escalation"
+sudo -l 2>/dev/null | head -5 || echo "(sudo -l needs a password)"
+sudo -v 2>/dev/null && echo "sudo timestamp refreshed"
+sudo -k                                       # invalidate cached credentials
+# su - username          # switch user with login shell (asks for password)
+# su -c 'whoami' root    # run a single command as root
+# sudo -u user command   # run as another user ; sudo -i : root login shell
+
+echo; echo "### System telemetry"
+uname -a; uname -s; uname -r; uname -m
+uptime; uptime -p; uptime -s
+free; free -h; free -m
+hostname; hostname -i 2>/dev/null; hostname -I 2>/dev/null; hostname -f 2>/dev/null
+date; date -u; date +"%Y-%m-%d %H:%M:%S"
+cal; cal -3; cal -j
+
+echo; echo "### Help & history"
+man -f ls                                     # same as: whatis ls
+man -k "copy files" | head -5                 # same as: apropos
+help cd | head -5
+help -d echo
+history | tail -5
+# history -c  (clear)   history -d 5  (delete entry 5)
+
+echo; echo "### Terminal control"
+clear -x
+echo "Screen cleared (scrollback preserved)"
+# reboot            # restart now
+# reboot -f         # force reboot
+# reboot -p         # power off

@@ -1,0 +1,40 @@
+PRACTICAL 1
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : (a) Installation, Configuration & Customisation of Linux
+          (b) Introduction to GCC compiler: basics, compilation and execution of a program
+          (c) Time stamping and automating the execution using a Makefile
+
+AIM
+---
+(a) To install a Linux distribution (Ubuntu) on an Oracle VirtualBox virtual machine and configure/customise it.
+(b) To understand the GNU Compiler Collection (GCC) and compile and execute a C program.
+(c) To understand file time stamps and automate multi-file compilation with the make utility.
+
+REQUIREMENTS
+------------
+Oracle VM VirtualBox, Ubuntu ISO, 2 GB+ RAM, 20 GB disk, internet connection, gcc / build-essential, make.
+
+THEORY / DETAILS
+----------------
+* Linux is an open-source, Unix-like kernel created by Linus Torvalds (1991), distributed under the GPL.
+* VM set-up: New -> Linux/Ubuntu 64-bit -> RAM -> VDI dynamically allocated disk -> attach ISO -> install ->
+  eject ISO -> install Guest Additions (screen scaling, clipboard).
+* GCC compilation has four stages: Preprocessing (-E, .i) -> Compilation (-S, .s) -> Assembly (-c, .o) -> Linking (-o, executable).
+  Key flags: -E, -S, -c, -o, -Wall.
+* make rebuilds only the files whose time stamps are newer than their targets. A Makefile holds rules of the form
+  target: dependencies <TAB> command. "make clean" removes generated files.
+
+COMMANDS USED
+-------------
+gcc --version, sudo apt update, sudo apt install build-essential, gcc -E/-S/-c/-o/-Wall, make, make clean,
+touch, ls -l --time-style=full-iso, uname -a.
+
+PROCEDURE
+---------
+See Practical_1.linux (executable shell script) and the "Program 1" section of the PDF.
+
+RESULT
+------
+Linux was installed and configured on a VirtualBox VM, a C program was compiled and executed with GCC through all four
+stages, and a Makefile was used to automate incremental builds using file time stamps.

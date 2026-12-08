@@ -1,0 +1,39 @@
+#!/bin/bash
+# Practical 3 : Directory-oriented commands - cd, pwd, mkdir, rmdir and their options
+WORK=$(mktemp -d -t practical3.XXXX); cd "$WORK" || exit 1
+
+echo "### pwd"
+pwd
+pwd -L; pwd -P
+
+echo; echo "### mkdir (-p, -m, -v)"
+mkdir -v dir1 dir2
+mkdir -pv grandparent/parent/nested
+mkdir -pm 755 app/build/logs/2026
+ls -ld app/build/logs/2026                  # confirm permissions drwxr-xr-x
+ls -R
+
+echo; echo "### cd (~, .., -, /)"
+cd grandparent/parent && pwd
+cd .. && pwd
+cd - && pwd                                  # toggle back via \$OLDPWD
+cd / && pwd
+cd ~ && pwd
+cd "$WORK"
+
+echo; echo "### symbolic link: pwd -L vs pwd -P"
+ln -s "$WORK/app/build" link_dir
+cd link_dir
+echo -n "pwd -L : "; pwd -L
+echo -n "pwd -P : "; pwd -P
+cd "$WORK"
+
+echo; echo "### rmdir (-p, -v, --ignore-fail-on-non-empty)"
+rmdir -v dir1 dir2
+echo "data" > grandparent/parent/nested/file.txt
+rmdir grandparent/parent/nested || echo "-> rmdir refuses: directory not empty"
+rmdir --ignore-fail-on-non-empty grandparent/parent/nested
+rm grandparent/parent/nested/file.txt
+rmdir -pv grandparent/parent/nested          # removes nested, parent, grandparent
+
+cd ~; rm -rf "$WORK"

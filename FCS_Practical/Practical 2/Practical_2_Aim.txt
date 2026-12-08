@@ -1,0 +1,33 @@
+PRACTICAL 2
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Basic Commands of Linux OS: Navigation (ls, cd), File manipulation (cp, mv, rm), Viewing (cat, less), whereis, whatis
+
+AIM
+---
+To build command-line fluency: navigate the filesystem, copy/move/rename/remove files, view file contents and locate
+commands and their documentation.
+
+REQUIREMENTS
+------------
+Ubuntu/Linux with a bash terminal.
+
+DETAILS
+-------
+ls  -l -a -h -R -t   : list directory (long, hidden, human-readable, recursive, by time)
+cd  ~ .. - /         : change directory (home, parent, previous, root)
+cp  -r -i -v -u      : copy files/directories
+mv  -i -f -v -n      : move or rename
+rm  -r -f -i -d      : remove (rm -rf is permanent - no trash)
+cat -n -b -E -s      : print file content with numbering / end markers
+less -N, /pattern, G, g, q : paged viewer
+whereis -b -m -s     : locate binary, manual and source of a command
+whatis -w -r         : one-line description of a command
+
+PROCEDURE
+---------
+See Practical_2.linux and the "Program 2" section of the PDF.
+
+RESULT
+------
+Navigation, file manipulation, file viewing and command look-up commands were executed successfully with their options.

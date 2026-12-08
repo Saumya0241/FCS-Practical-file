@@ -1,0 +1,53 @@
+#!/bin/bash
+# Practical 9 : GitHub repository - synchronising local & remote repositories
+# Set your real remote before running:
+#     export REMOTE_URL=https://github.com/YOUR_USERNAME/github-sync-demo.git
+# (HTTPS push asks for username + Personal Access Token; or use an SSH URL.)
+# If REMOTE_URL is NOT set, a local bare repository is used as the "remote" so the whole
+# workflow (remote add, push -u, clone, pull) can still be demonstrated offline.
+
+git config --global user.name  "${GIT_NAME:-Saumya Singh}"
+git config --global user.email "${GIT_EMAIL:-student@example.com}"
+git config --global init.defaultBranch main
+
+WORK=$(mktemp -d -t practical9.XXXX); cd "$WORK" || exit 1
+if [ -z "$REMOTE_URL" ]; then
+    git init --bare -q remote.git
+    REMOTE_URL="$WORK/remote.git"
+    echo "(offline demo) using local bare repo as remote: $REMOTE_URL"
+fi
+
+echo; echo "### 1. Local repository"
+mkdir github-sync-demo && cd github-sync-demo
+git init
+echo "# GitHub Synchronization Lab" > README.md
+echo "console.log('Sync complete!');" > index.js
+git add .
+git commit -m "feat: Initial project setup"
+git branch -M main
+
+echo; echo "### 2. Link remote"
+git remote add origin "$REMOTE_URL"
+git remote -v
+
+echo; echo "### 3. Push (set upstream)"
+git push -u origin main
+
+echo; echo "### 4. Clone into a second workspace"
+cd "$WORK"
+git clone "$REMOTE_URL" cloned_project
+cd cloned_project
+git log --oneline
+
+echo; echo "### 5. Change in clone and push"
+echo "New line added from secondary environment." >> README.md
+git add README.md
+git commit -m "docs: Update README from secondary workspace"
+git push
+
+echo; echo "### 6. Pull in primary workspace"
+cd "$WORK/github-sync-demo"
+git fetch origin
+git pull origin main
+cat README.md
+git log --oneline

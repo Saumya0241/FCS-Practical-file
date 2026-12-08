@@ -1,0 +1,26 @@
+PRACTICAL 9
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : GitHub repository - creating and synchronising local and remote repositories using Git commands
+
+AIM
+---
+To create and manage a GitHub repository and synchronise local and remote repositories using basic Git commands.
+
+REQUIREMENTS
+------------
+Git installed, GitHub account, authentication (SSH key or Personal Access Token for HTTPS).
+
+DETAILS
+-------
+1. Create an EMPTY repository "github-sync-demo" on GitHub (no README / .gitignore / licence) and copy its URL.
+2. git remote add origin <url> ; git remote -v        - link and inspect the remote
+3. git push -u origin main                            - publish and set upstream tracking
+4. git clone <url> cloned_project                     - second working copy
+5. commit + git push in the clone                     - simulate remote changes
+6. git fetch / git pull origin main                   - bring the changes into the original repository
+
+RESULT
+------
+A local repository was linked to a remote, commits were pushed, the remote was cloned, changes made in the clone were
+pushed and pulled back, so both repositories were synchronised.

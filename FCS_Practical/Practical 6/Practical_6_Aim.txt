@@ -1,0 +1,28 @@
+PRACTICAL 6
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Linux memory management commands - free, vmstat; memory allocation system calls (malloc, sbrk)
+
+AIM
+---
+To understand Linux virtual memory, use free and vmstat to monitor system memory, and analyse how processes get memory
+through malloc(), sbrk()/brk() and mmap().
+
+REQUIREMENTS
+------------
+Linux, gcc, strace, procps (free, vmstat), pmap.
+
+DETAILS
+-------
+Virtual memory   : pages (4 KB), page tables, MMU translation, demand paging (physical RAM is given on first touch).
+free -h/-m/-t/-s : total, used, free, shared, buff/cache, available.
+vmstat 1 5       : procs (r,b), memory (swpd,free,buff,cache), swap (si,so), io (bi,bo), system (in,cs), cpu (us,sy,id,wa).
+brk/sbrk         : move the program break (heap end); used by malloc for small requests (< 128 KB).
+mmap             : maps anonymous pages; used by malloc for large requests (>= 128 KB), released with munmap on free().
+VIRT vs RSS      : virtual size reserved vs physical memory actually resident (/proc/PID/status, pmap, /proc/PID/maps).
+Programs         : sbrk_demo.c, malloc_demo.c, vm_demo.c
+
+RESULT
+------
+System memory was inspected with free and vmstat; heap growth with sbrk, the brk/mmap threshold of malloc and the
+difference between VIRT and RSS (demand paging) were observed.

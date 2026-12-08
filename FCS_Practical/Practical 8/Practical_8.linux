@@ -1,0 +1,40 @@
+#!/bin/bash
+# Practical 8 : Basic Linux command-line operations - files, directories, viewing, help
+cd ~ || exit 1
+echo "### 1. Navigation & inspection"
+pwd; ls; ls -l; ls -la
+cd /tmp && pwd
+cd ~
+
+echo; echo "### 2. Directory & file creation"
+mkdir -p ~/cli_lab/notes ~/cli_lab/data
+cd ~/cli_lab
+touch notes/day1.txt notes/day2.txt data/dataset1.csv
+ls -R
+
+echo; echo "### 3. Copy, move, rename"
+echo "Linux CLI Fundamentals - Day 1 Notes" > notes/day1.txt
+echo "Linux CLI Fundamentals - Day 2 Notes" > notes/day2.txt
+cp notes/day1.txt notes/day1_backup.txt
+mv notes/day1_backup.txt data/
+mv notes/day2.txt notes/day2_archived.txt
+ls -l notes data
+
+echo; echo "### 4. Viewing files"
+cat notes/day1.txt
+cat -n notes/day1.txt notes/day2_archived.txt
+head -n 5 /etc/services | cat -n            # less /etc/services  (interactive, q to quit)
+head -n 5 /etc/passwd
+tail -n 5 /etc/passwd
+
+echo; echo "### 5. Help systems"
+whatis cp; whatis ls
+cp --help | head -8
+man mkdir | head -12                         # full page: man mkdir  (q to quit)
+man -k "directory" | head -5
+
+echo; echo "### 6. Safe cleanup"
+cd ~
+rm -f ~/cli_lab/data/day1_backup.txt ~/cli_lab/data/dataset1.csv   # use  rm -i  interactively
+rmdir ~/cli_lab/data
+rm -r ~/cli_lab && echo "cli_lab removed"      # use  rm -r -i  to confirm each item

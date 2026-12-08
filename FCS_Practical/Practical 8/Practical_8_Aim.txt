@@ -1,0 +1,25 @@
+PRACTICAL 8
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Basic Linux command-line operations - file management, directory navigation, file viewing and command help
+
+AIM
+---
+To learn and execute basic Linux CLI operations for file management, directory navigation, file viewing and obtaining
+command help through the terminal.
+
+DETAILS
+-------
+Navigation : pwd, ls (-l -a -h), cd (~ .. -)
+Management : mkdir -p, touch, cp (-r -i), mv (-i -v), rm (-r -f -i), rmdir
+Viewing    : cat (-n), less (-N, q), head -n, tail -n
+Help       : man, man -k, whatis, info, --help
+
+PROCEDURE
+---------
+Create ~/cli_lab with notes/ and data/, create/copy/move/rename files, view them with cat/head/tail/less, query help,
+then remove everything safely. See Practical_8.linux.
+
+RESULT
+------
+File and directory management, content viewing and built-in help commands were executed successfully.

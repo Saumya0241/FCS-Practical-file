@@ -1,0 +1,24 @@
+PRACTICAL 3
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Directory-oriented commands: cd, pwd, mkdir, rmdir and their options
+
+AIM
+---
+To create, navigate and remove directories using pwd, cd, mkdir and rmdir, and to understand symbolic-link path handling.
+
+DETAILS
+-------
+pwd    -L (logical, default) / -P (physical, resolves symlinks)
+cd     (none or ~) home, .. parent, - previous directory ($OLDPWD), / root, -P physical path
+mkdir  -p create parents, -m set mode (e.g. 755), -v verbose
+rmdir  removes EMPTY directories only; -p removes parent chain, -v verbose, --ignore-fail-on-non-empty
+
+PROCEDURE
+---------
+See Practical_3.linux and the "Program 3" section of the PDF.
+
+RESULT
+------
+Nested directory structures were created with specific permissions, traversed with cd/pwd (logical and physical paths)
+and removed safely with rmdir.

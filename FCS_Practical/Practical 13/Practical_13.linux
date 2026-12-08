@@ -1,0 +1,32 @@
+#!/bin/bash
+# Practical 13 : System performance monitoring - top, htop, vmstat, iostat, free
+# Required packages (if missing):  sudo apt update && sudo apt install -y htop sysstat
+
+echo "### top  (interactive: run  top , quit with q)  - batch snapshot below"
+top -b -n 1 | head -15
+
+echo; echo "### htop (interactive: run  htop , quit with F10 / q)"
+if command -v htop >/dev/null; then
+    htop --version
+else
+    echo "htop not installed ->  sudo apt install htop"
+fi
+
+echo; echo "### vmstat  (one report, then 2-second interval x 3)"
+vmstat
+vmstat 2 3
+
+echo; echo "### iostat  (CPU + disk I/O)"
+if command -v iostat >/dev/null; then
+    iostat
+    iostat 2 2
+else
+    echo "iostat not installed ->  sudo apt install sysstat"
+fi
+
+echo; echo "### free"
+free -h
+
+echo; echo "### Top 5 processes by CPU and memory"
+ps -eo pid,comm,%cpu,%mem --sort=-%cpu | head -6
+ps -eo pid,comm,%cpu,%mem --sort=-%mem | head -6

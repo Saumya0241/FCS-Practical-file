@@ -1,0 +1,20 @@
+#!/bin/bash
+# Practical 11 : Cloud-based virtual machine (Ubuntu on Google Compute Engine) + basic Linux operations
+# VM creation (Console: Navigation menu -> Compute Engine -> VM instances -> Create instance)
+#   Name: cloud-lab-vm | OS: Ubuntu Linux | Machine: small/basic | Boot disk: Ubuntu | Network: default
+# CLI alternative:
+#   gcloud compute instances create cloud-lab-vm --zone=us-central1-a --machine-type=e2-micro \
+#          --image-family=ubuntu-2404-lts-amd64 --image-project=ubuntu-os-cloud
+#   gcloud compute ssh cloud-lab-vm --zone=us-central1-a
+# Then run the commands below on the VM:
+
+echo "1. Current directory";  pwd
+echo "2. List files";         ls
+echo "3. Create directory";   mkdir -p cloudlab
+echo "4. Enter directory";    cd cloudlab && pwd
+echo "5. Create file";        echo "Cloud Computing Lab" > test.txt
+echo "6. Display file";       cat test.txt
+echo "7. Current user";       whoami
+echo "8. Memory";             free -h
+echo "9. Disk space";         df -h
+echo "10. Linux information"; uname -a

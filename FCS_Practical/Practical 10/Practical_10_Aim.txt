@@ -1,0 +1,27 @@
+PRACTICAL 10
+============
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Cloud computing service models - IaaS, PaaS and SaaS
+
+AIM
+---
+To understand the basic concepts of cloud computing service models - IaaS, PaaS and SaaS - and perform a simple
+cloud-based practical activity.
+
+DETAILS
+-------
+IaaS : Infrastructure as a Service - virtual machines, storage, networks (rent a computer). Ex: Google Compute Engine, Amazon EC2.
+PaaS : Platform as a Service - platform to develop/deploy apps without managing servers. Ex: Google App Engine, Azure App Service.
+SaaS : Software as a Service - complete software used online. Ex: Gmail, Google Docs, Microsoft 365.
+
+PRACTICAL ACTIVITY
+------------------
+A. IaaS : create Ubuntu VM "cloud-lab" on Google Compute Engine, open SSH, run pwd, ls, mkdir cloudlab, cd cloudlab,
+          echo "Hello Cloud" > test.txt, cat test.txt.
+B. PaaS : study deployment of an application on Google App Engine.
+C. SaaS : open Google Docs, create a document, type text, save and share it.
+
+RESULT
+------
+IaaS, PaaS and SaaS were studied; IaaS was demonstrated by creating and using a cloud VM, while PaaS and SaaS were
+understood through cloud platforms and online software services.

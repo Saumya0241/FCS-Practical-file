@@ -1,0 +1,90 @@
+#!/bin/bash
+# Practical 6 : Linux memory management - free, vmstat, malloc, sbrk, mmap
+WORK=$(mktemp -d -t practical6.XXXX); cd "$WORK" || exit 1
+
+echo "===== Baseline memory (free / vmstat) ====="
+free -h
+free -m -t
+vmstat 1 3
+head -5 /proc/meminfo
+
+cat > sbrk_demo.c <<'C'
+#include <stdio.h>
+#include <unistd.h>
+#include <stdint.h>
+int main() {
+    void *current_brk = sbrk(0);
+    printf("[START] Current Program Break: %p\n", current_brk);
+    intptr_t increment = 131072;                      /* 128 KB */
+    void *previous_brk = sbrk(increment);
+    void *new_brk = sbrk(0);
+    printf("[AFTER sbrk(+128KB)]\n");
+    printf("  Previous Break : %p\n", previous_brk);
+    printf("  New Break      : %p\n", new_brk);
+    printf("  Address Offset : %ld bytes\n", (long)((char *)new_brk - (char *)previous_brk));
+    sbrk(-increment);
+    printf("[RESTORED] Program Break: %p\n", sbrk(0));
+    return 0;
+}
+C
+
+cat > malloc_demo.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <malloc.h>
+int main() {
+    mallopt(M_MMAP_THRESHOLD, 128 * 1024);
+    printf("PID: %d\n\n", getpid());
+    size_t small_size = 10 * 1024;
+    printf("1. Small allocation (%zu bytes)...\n", small_size);
+    void *small_ptr = malloc(small_size);
+    if (!small_ptr) { perror("small"); return 1; }
+    printf("   Address: %p (heap / brk)\n\n", small_ptr);
+    size_t large_size = 500 * 1024;
+    printf("2. Large allocation (%zu bytes)...\n", large_size);
+    void *large_ptr = malloc(large_size);
+    if (!large_ptr) { perror("large"); free(small_ptr); return 1; }
+    printf("   Address: %p (mmap)\n\n", large_ptr);
+    printf("3. Freeing small allocation (stays in malloc pool)\n"); free(small_ptr);
+    printf("4. Freeing large allocation (munmap -> back to OS)\n"); free(large_ptr);
+    return 0;
+}
+C
+
+cat > vm_demo.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+int main() {
+    printf("Process PID: %d\n", getpid());
+    size_t size = 100 * 1024 * 1024;                  /* 100 MB */
+    char *buffer = malloc(size);
+    if (!buffer) { perror("malloc"); return 1; }
+    printf("[MALLOC COMPLETE] 100 MB virtual memory reserved.\n");
+    sleep(3);                                          /* inspect VIRT here */
+    memset(buffer, 'A', size);                         /* touch pages -> RSS grows */
+    printf("[TOUCH COMPLETE] 100 MB physical memory used.\n");
+    sleep(3);                                          /* inspect RSS here  */
+    free(buffer);
+    return 0;
+}
+C
+
+echo; echo "===== sbrk ====="
+gcc -Wall sbrk_demo.c -o sbrk_demo && ./sbrk_demo
+echo; echo "===== malloc thresholds ====="
+gcc -Wall malloc_demo.c -o malloc_demo && ./malloc_demo
+echo; echo "strace (brk vs mmap):"
+strace -e trace=brk,mmap,munmap ./malloc_demo 2>&1 | tail -8 || echo "(install strace)"
+
+echo; echo "===== VIRT vs RSS (/proc/PID/status, pmap) ====="
+gcc -Wall vm_demo.c -o vm_demo
+./vm_demo > /dev/null &
+PID=$!
+sleep 1; echo "After malloc (before touch):"; grep -E "VmSize|VmRSS" /proc/$PID/status
+sleep 3; echo "After memset (touched):";      grep -E "VmSize|VmRSS" /proc/$PID/status
+pmap $PID 2>/dev/null | tail -3
+head -5 /proc/$PID/maps 2>/dev/null
+wait $PID

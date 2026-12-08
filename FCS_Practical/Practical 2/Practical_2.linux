@@ -1,0 +1,38 @@
+#!/bin/bash
+# Practical 2 : Basic Linux commands - ls, cd, cp, mv, rm, cat, less, whereis, whatis
+# Run         : bash Practical_2.linux
+cd ~ || exit 1
+echo "### 1. Navigation setup"
+pwd
+mkdir -p ~/linux_lab/docs
+cd ~/linux_lab && pwd
+
+echo; echo "### 2. File creation & manipulation"
+echo "Line 1: Linux system administration" >  sample.txt
+echo "Line 2: Command line interface basics" >> sample.txt
+cp -v sample.txt docs/sample_backup.txt        # copy (verbose)
+mv -v sample.txt primary.txt                   # rename
+ls -l . docs
+ls -lah
+ls -R
+ls -lt
+
+echo; echo "### 3. Viewing file contents"
+cat -n primary.txt
+cat -b primary.txt
+cat -E primary.txt
+head -n 5 /etc/passwd | less -N                # less is paged; piping keeps the script non-interactive
+# Interactive form (press q to quit):  less /etc/passwd
+
+echo; echo "### 4. Binary & documentation inquiry"
+whereis ls
+whereis -b gcc
+whereis -m ls
+whatis cat
+whatis less
+whatis cp mv rm
+
+echo; echo "### 5. Safe cleanup"
+cd ~
+rm -r -i ~/linux_lab </dev/null 2>&1 | head -3 # interactive prompt (answer y/n in a real terminal)
+rm -r ~/linux_lab && echo "linux_lab removed"

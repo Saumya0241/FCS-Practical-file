@@ -1,0 +1,26 @@
+#!/bin/bash
+# Practical 12 : Virtualization - create and use a VM (Ubuntu on Oracle VirtualBox)
+# Part A: create the VM (GUI: New -> Name Ubuntu-Lab, Linux / Ubuntu 64-bit, 2048 MB RAM,
+#         VDI, dynamically allocated, 20 GB, attach Ubuntu ISO, Start, install Ubuntu).
+# Equivalent host-side CLI (optional; run on the HOST, not inside the VM):
+if [ "$1" = "--create-vm" ] && command -v VBoxManage >/dev/null; then
+    ISO="${2:?usage: $0 --create-vm /path/ubuntu.iso}"
+    VBoxManage createvm --name Ubuntu-Lab --ostype Ubuntu_64 --register
+    VBoxManage modifyvm Ubuntu-Lab --memory 2048 --cpus 2 --nic1 nat
+    VBoxManage createmedium disk --filename ~/Ubuntu-Lab.vdi --size 20480 --variant Standard
+    VBoxManage storagectl Ubuntu-Lab --name SATA --add sata
+    VBoxManage storageattach Ubuntu-Lab --storagectl SATA --port 0 --device 0 --type hdd --medium ~/Ubuntu-Lab.vdi
+    VBoxManage storageattach Ubuntu-Lab --storagectl SATA --port 1 --device 0 --type dvddrive --medium "$ISO"
+    VBoxManage startvm Ubuntu-Lab
+    exit 0
+fi
+
+# Part B: commands inside the Ubuntu-Lab VM terminal
+pwd
+ls
+mkdir -p lab
+cd lab
+echo "Virtualization Lab" > test.txt
+cat test.txt
+uname -a
+free -h

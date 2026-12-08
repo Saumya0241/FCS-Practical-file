@@ -1,0 +1,29 @@
+PRACTICAL 7
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Version control with Git - repository creation, staging, committing and viewing commit history
+
+AIM
+---
+To understand version-control concepts and perform fundamental Git operations: create a repository, stage files,
+commit changes and view commit history.
+
+REQUIREMENTS
+------------
+Git (sudo apt install git), a terminal.
+
+DETAILS
+-------
+File states : Working directory -> Staging area (index) -> Local repository (committed).
+git config  : sets user.name, user.email, init.defaultBranch
+git init    : creates an empty repository (.git directory)
+git status  : shows untracked / staged / modified files
+git add     : stages a file (git add .) for the next commit
+git commit -m "msg" : records a permanent snapshot
+git diff    : line-by-line differences (working copy vs staging)
+git log (--oneline, --stat, --graph) : commit history
+
+RESULT
+------
+A Git repository was created, files were staged and committed in two commits, and the history was inspected with
+several git log formats.

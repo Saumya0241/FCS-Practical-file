@@ -1,0 +1,32 @@
+PRACTICAL 13
+============
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : System performance monitoring using top, htop, vmstat, iostat and free (CPU, memory, disk and processes)
+
+AIM
+---
+To analyse computer system performance by monitoring CPU utilisation, memory usage, disk activity and running
+processes using the Linux commands top, htop, vmstat, iostat and free.
+
+REQUIREMENTS
+------------
+Ubuntu/Linux (or VM) with a terminal; packages htop and sysstat (sudo apt install htop sysstat).
+
+THEORY
+------
+top    : running processes with CPU/memory usage (quit: q)
+htop   : interactive, colour process viewer (quit: F10)
+vmstat : processes, memory, swap, I/O and CPU statistics (vmstat 2 = every 2 s; Ctrl+C to stop)
+iostat : CPU and disk I/O statistics (from sysstat)
+free -h: total/used/free/available memory and swap in human-readable form
+
+OBSERVATION TABLE
+-----------------
+top     -> CPU & processes       | htop   -> CPU, memory & processes
+vmstat  -> CPU & memory          | iostat -> disk activity
+free -h -> memory & swap
+
+RESULT
+------
+System performance was analysed by monitoring CPU utilisation, memory usage, disk activity and running processes with
+top, htop, vmstat, iostat and free.

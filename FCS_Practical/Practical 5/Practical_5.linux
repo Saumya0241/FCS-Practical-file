@@ -1,0 +1,75 @@
+#!/bin/bash
+# Practical 5 : Process creation and management - fork(), exec(), wait()
+WORK=$(mktemp -d -t practical5.XXXX); cd "$WORK" || exit 1
+
+cat > fork_demo.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+int main() {
+    pid_t pid = fork();
+    if (pid < 0) { perror("Fork failed"); exit(EXIT_FAILURE); }
+    else if (pid == 0)
+        printf("[CHILD]  PID: %d | Parent PID (PPID): %d\n", getpid(), getppid());
+    else
+        printf("[PARENT] PID: %d | Spawned Child PID: %d\n", getpid(), pid);
+    return 0;
+}
+C
+
+cat > exec_demo.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+int main() {
+    pid_t pid = fork();
+    if (pid < 0) { perror("Fork failed"); exit(EXIT_FAILURE); }
+    else if (pid == 0) {
+        printf("[CHILD] Replacing process image with 'ls -l'...\n");
+        fflush(stdout);
+        execlp("ls", "ls", "-l", NULL);
+        perror("execlp failed");              /* reached only if exec fails */
+        exit(EXIT_FAILURE);
+    } else
+        printf("[PARENT] Child spawned. Parent continuing execution...\n");
+    return 0;
+}
+C
+
+cat > wait_demo.c <<'C'
+#include <stdio.h>
+#include <stdlib.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <sys/wait.h>
+int main() {
+    int status;
+    pid_t pid = fork();
+    if (pid < 0) { perror("Fork failed"); exit(EXIT_FAILURE); }
+    else if (pid == 0) {
+        printf("[CHILD] Working... sleeping for 2 seconds.\n");
+        sleep(2);
+        printf("[CHILD] Exiting with status code 42.\n");
+        exit(42);
+    } else {
+        printf("[PARENT] Waiting for child (PID: %d) to complete...\n", pid);
+        pid_t done = wait(&status);
+        if (WIFEXITED(status))
+            printf("[PARENT] Child PID %d finished normally with exit code: %d\n",
+                   done, WEXITSTATUS(status));
+    }
+    return 0;
+}
+C
+
+for p in fork_demo exec_demo wait_demo; do
+    echo; echo "===== $p ====="
+    gcc -Wall $p.c -o $p && ./$p
+    sleep 0.3
+done
+
+echo; echo "===== Process hierarchy (ps / pstree) ====="
+ps -o pid,ppid,stat,cmd -p $$
+pstree -p $$ 2>/dev/null || echo "(install psmisc for pstree)"

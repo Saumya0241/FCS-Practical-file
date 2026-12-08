@@ -1,0 +1,30 @@
+PRACTICAL 5
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Process creation and management using system calls fork(), exec(), wait(); parent-child relationship and process lifecycle
+
+AIM
+---
+To write C programs that create and manage processes with fork(), replace a process image with exec(), synchronise
+parent and child with wait(), and study parent-child relationships and lifecycle in Linux.
+
+REQUIREMENTS
+------------
+Linux, gcc, ps, pstree (psmisc).
+
+DETAILS
+-------
+fork()   : duplicates the calling process. Returns <0 on error, 0 in the child, child's PID in the parent.
+exec*()  : (execlp, execvp ...) overwrites the current process image with a new program; returns only on failure.
+wait()   : blocks the parent until a child terminates; WIFEXITED / WEXITSTATUS extract the exit code and prevent zombies.
+Lifecycle: New -> Ready -> Running -> Waiting -> Terminated (Zombie until the parent calls wait()).
+Programs : fork_demo.c, exec_demo.c, wait_demo.c
+
+PROCEDURE
+---------
+gcc -Wall fork_demo.c -o fork_demo && ./fork_demo   (similarly exec_demo, wait_demo). See Practical_5.linux.
+
+RESULT
+------
+Child processes were created, their PID/PPID observed, an executable was loaded with exec, and the parent
+synchronised with the child and read the exit code 42.

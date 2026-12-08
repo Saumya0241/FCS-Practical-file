@@ -1,0 +1,25 @@
+PRACTICAL 4
+===========
+Course  : Fundamentals of Computer Science (26CSE0107)
+Title   : Basic and user status commands - su, sudo, man, help, history, who, whoami, id, uname, uptime, free, tty, cal, date, hostname, reboot, clear
+
+AIM
+---
+To execute basic Linux user-status and system-status commands for user/session management, privilege escalation,
+system monitoring, help look-up and terminal control.
+
+DETAILS
+-------
+Identity/session : whoami, id (-u -g -G -n), who (-H -b -a), tty (-s)
+Privileges       : su (-, -c), sudo (-u -i -l -v -k)
+System info      : uname (-a -s -r -m), uptime (-p -s), free (-h -m -g -s), hostname (-i -I -f), date (-u, +FORMAT, -s), cal (-3 -y -j)
+Help             : man (-k = apropos, -f = whatis), help (-d -m), history (N, -c, -d)
+Terminal/Power   : clear (-x), reboot (-f, -p)
+
+PROCEDURE
+---------
+See Practical_4.linux (reboot/su lines are commented for safety) and the "Program 4" section of the PDF.
+
+RESULT
+------
+User, session, privilege, system-status, help and terminal-control commands were executed and their outputs observed.

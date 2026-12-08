@@ -1,0 +1,91 @@
+#!/bin/bash
+# =====================================================================
+# Practical 1 : (a) Installation, Configuration & Customisation of Linux
+#               (b) Introduction to GCC: compile & execute a C program
+#               (c) Time stamping & automating builds with a Makefile
+# Course      : Fundamentals of Computer Science (26CSE0107)
+# Run         : bash Practical_1.linux      (Ubuntu / Debian)
+# =====================================================================
+WORK=$(mktemp -d -t practical1.XXXX); cd "$WORK" || exit 1
+echo "Working directory: $WORK"
+
+echo; echo "===== (a) Verify Linux installation & basic customisation ====="
+cat /etc/os-release | head -4          # distribution details
+uname -a                               # kernel + architecture
+hostnamectl 2>/dev/null | head -5      # hostname / OS summary
+echo "Current shell : $SHELL"
+shopt -s expand_aliases
+echo "Alias demo    :"; alias ll='ls -lah'; alias ll
+# VirtualBox install steps (done in the GUI):
+#   1. Install Oracle VM VirtualBox  2. New -> Linux / Ubuntu (64-bit)
+#   3. RAM 2048 MB, VDI disk 20 GB dynamic  4. Attach Ubuntu ISO, Start
+#   5. Complete installer  6. Insert Guest Additions CD, reboot
+
+echo; echo "===== (b) GCC basics ====="
+gcc --version | head -1 || { sudo apt update && sudo apt install -y build-essential; }
+cat > hello.c <<'C'
+#include <stdio.h>
+int main() {
+    printf("Hello World!\n");
+    return 0;
+}
+C
+echo "--- Four stages of compilation ---"
+gcc -E hello.c -o hello.i    # 1. Preprocessing -> hello.i
+gcc -S hello.i -o hello.s    # 2. Compilation   -> hello.s (assembly)
+gcc -c hello.s -o hello.o    # 3. Assembly      -> hello.o (object)
+gcc hello.o -o hello         # 4. Linking       -> hello  (executable)
+ls -l hello.i hello.s hello.o hello
+echo "--- One-step build with warnings ---"
+gcc -Wall hello.c -o hello_direct
+./hello_direct; echo "Exit status: $?"
+
+echo; echo "===== (c) Time stamping & Makefile ====="
+mkdir -p make_demo && cd make_demo
+cat > calc.h <<'C'
+int add(int, int);
+int sub(int, int);
+int mul(int, int);
+C
+cat > add.c <<'C'
+#include <stdio.h>
+#include "calc.h"
+int add(int a, int b) { return a + b; }
+C
+cat > sub.c <<'C'
+#include <stdio.h>
+#include "calc.h"
+int sub(int a, int b) { return a - b; }
+C
+cat > mul.c <<'C'
+#include <stdio.h>
+#include "calc.h"
+int mul(int a, int b) { return a * b; }
+C
+cat > main.c <<'C'
+#include <stdio.h>
+#include "calc.h"
+int main() {
+    printf("Welcome to main\n");
+    printf("sum is %d\n", add(3, 4));
+    printf("sub is %d\n", sub(3, 2));
+    printf("mul is %d\n", mul(3, 2));
+    return 0;
+}
+C
+# NOTE: recipe lines in a Makefile must start with a TAB character.
+printf 'test.exe: main.o add.o sub.o mul.o\n\tgcc -o test.exe main.o add.o sub.o mul.o\n' >  Makefile
+printf 'main.o: main.c calc.h\n\tgcc -c main.c\n'                                          >> Makefile
+printf 'add.o: add.c calc.h\n\tgcc -c add.c\n'                                              >> Makefile
+printf 'sub.o: sub.c calc.h\n\tgcc -c sub.c\n'                                              >> Makefile
+printf 'mul.o: mul.c calc.h\n\tgcc -c mul.c\n'                                              >> Makefile
+printf 'clean:\n\trm -f *.o *.exe\n'                                                        >> Makefile
+echo "--- Makefile ---"; cat Makefile
+echo "--- make (first build) ---";  make
+./test.exe
+echo "--- Time stamps (ls -l --time-style=full-iso) ---"
+ls -l --time-style=full-iso *.o test.exe
+echo "--- touch add.c, then make: only add.o and test.exe are rebuilt ---"
+sleep 1; touch add.c; make
+echo "--- make again: nothing to do ---"; make
+echo "--- make clean ---"; make clean; ls

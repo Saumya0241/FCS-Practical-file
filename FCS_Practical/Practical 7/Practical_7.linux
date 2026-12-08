@@ -1,0 +1,40 @@
+#!/bin/bash
+# Practical 7 : Version control with Git - init, add, commit, log
+# Install (Ubuntu): sudo apt update && sudo apt install git -y
+git --version || { sudo apt update && sudo apt install git -y; }
+
+echo "### One-time configuration"
+git config --global user.name  "${GIT_NAME:-Saumya Singh}"
+git config --global user.email "${GIT_EMAIL:-student@example.com}"
+git config --global init.defaultBranch main
+git config --list | grep -E "user\.|init\."
+
+echo; echo "### 1. Repository initialisation"
+WORK=$(mktemp -d -t git_demo.XXXX); cd "$WORK" || exit 1
+git init
+
+echo; echo "### 2. Untracked files"
+echo "# Git Fundamentals Demo" > README.md
+echo "console.log('Hello Git');" > app.js
+git status
+
+echo; echo "### 3. Staging"
+git add README.md
+git add .
+git status
+
+echo; echo "### 4. Commit"
+git commit -m "Initial commit: Add README.md and app.js"
+git status
+
+echo; echo "### 5. Modify, diff, commit again"
+echo "This lab covers basic Git operations." >> README.md
+git diff
+git add README.md
+git commit -m "docs: Update README with lab summary"
+
+echo; echo "### 6. History"
+git log
+git log --oneline
+git log --stat
+git log --oneline --graph
